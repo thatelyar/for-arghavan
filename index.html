@@ -79,7 +79,37 @@ html[lang=en] .gate-name{font-family:var(--en-body);font-style:italic;font-weigh
 .heart-btn::after{animation-delay:1.2s}
 .heart-btn svg{width:46px;height:46px;filter:drop-shadow(0 0 14px rgba(233,103,159,.9));animation:beat 1.4s ease-in-out infinite}
 .gate-open{font-size:.95rem;letter-spacing:.08em;color:var(--blush);opacity:0;animation:up 1s 1.5s forwards}
-.gate-hint{font-size:.8rem;color:rgba(247,236,220,.4);opacity:0;animation:up 1s 1.8s forwards}
+.gate-hint{font-size:.8rem;color:rgba(247,236,220,.4);opacity:0;animation:up 1s 2.2s forwards}
+.gate-last{font-size:.92rem;color:var(--gold2);max-width:30ch;line-height:1.9;opacity:0;animation:up 1.2s 1.8s forwards;text-shadow:0 0 18px rgba(232,194,106,.35)}
+
+/* ---------- the edge (last chance) ---------- */
+#edge{text-align:center;min-height:100svh;display:grid;place-items:center;background:linear-gradient(180deg,#06030a 70%,transparent)}
+#choice .wrap{position:relative;z-index:7}
+#edge .wrap{max-width:720px}
+#edge .label::before{display:none}
+#edge p.body{margin-inline:auto}
+#edge .title{background:linear-gradient(120deg,#fff,var(--gold2) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hourglass{width:64px;margin:0 auto 40px;filter:drop-shadow(0 0 18px rgba(232,194,106,.35))}
+.hourglass .ts{transform-origin:30px 46px;transform-box:view-box}
+.hourglass .bs{transform-origin:30px 92px;transform-box:view-box;transform:scaleY(0)}
+.hourglass .st{stroke-dasharray:3 3;opacity:0}
+.hourglass.in .ts{animation:drain 14s linear forwards}
+.hourglass.in .bs{animation:fill 14s linear forwards}
+.hourglass.in .st{animation:flow .4s linear infinite, streamOn 14s linear forwards}
+@keyframes drain{to{transform:scaleY(0)}}
+@keyframes fill{to{transform:scaleY(1)}}
+@keyframes flow{to{stroke-dashoffset:-6}}
+@keyframes streamOn{0%,97%{opacity:1}100%{opacity:0}}
+.edge-final{font-family:var(--fa-display);font-size:clamp(1.5rem,5vw,2.2rem)!important;line-height:1.7!important;color:var(--cream)!important;margin-top:26px}
+html[lang=en] .edge-final{font-family:var(--en-body);font-style:italic}
+.c-warn{max-width:560px;margin:18px auto 0;padding:12px 18px;border-radius:14px;font-size:.92rem;line-height:1.8;color:#ffd9a8;
+  background:rgba(255,170,80,.07);border:1px solid rgba(255,170,80,.28)}
+html[lang=en] .c-warn{font-size:1.08rem;line-height:1.5}
+body.deciding::after{opacity:1}
+body::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity 1.2s;
+  background:radial-gradient(ellipse at 50% 55%,transparent 25%,rgba(0,0,0,.82) 75%)}
+.hold-hint.live{color:var(--blush)}
+.locked-note{display:none;margin-top:10px;font-size:.8rem;color:var(--muted)}
 @keyframes ripple{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.9);opacity:0}}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
 @keyframes up{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
@@ -235,7 +265,7 @@ html[lang=en] .paper .sign span{font-family:var(--en-body);font-style:italic;fon
 .pressed{position:absolute;bottom:22px;inset-inline-start:24px;width:54px;opacity:.85;transform:rotate(-18deg)}
 
 /* ---------- last act ---------- */
-#last{background:linear-gradient(180deg,transparent,#06030a 18%,#06030a 82%,transparent);text-align:center;padding-top:clamp(140px,20vh,220px);padding-bottom:clamp(140px,20vh,220px)}
+#last{background:linear-gradient(180deg,transparent,#06030a 18%);text-align:center;padding-top:clamp(140px,20vh,220px);padding-bottom:clamp(140px,20vh,220px)}
 #last .wrap{max-width:720px}
 #last .label::before{display:none}
 #last p.body{margin-inline:auto}
@@ -375,6 +405,7 @@ html[lang=en] .no-inner .n1{font-family:var(--en-body);font-style:italic;line-he
         <path fill="url(#hg)" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4.5 6 4.1c2.2-.2 3.6 1 6 3.2 2.4-2.2 3.8-3.4 6-3.2 3.9.4 5.6 4.5 4 7.6C19.5 16.4 12 21 12 21z"/></svg>
     </button>
     <div class="gate-open" data-i18n="gate_btn"></div>
+    <div class="gate-last" data-i18n="gate_last"></div>
     <div class="gate-hint" data-i18n="gate_hint"></div>
   </div>
 </div>
@@ -545,10 +576,31 @@ html[lang=en] .no-inner .n1{font-family:var(--en-body);font-style:italic;line-he
     <div class="candle reveal"><div class="flame-glow"></div><div class="wax"></div><div class="wick"></div><div class="flame"></div></div>
     <div class="label reveal" data-i18n="ch5_label"></div>
     <h2 class="title reveal d1" data-i18n="ch5_title"></h2>
+    <p class="body vow reveal" data-i18n="ch5_p0"></p>
     <p class="body reveal" data-i18n="ch5_p1"></p>
     <p class="body reveal" data-i18n="ch5_p2"></p>
     <p class="body vow reveal" data-i18n="ch5_p3"></p>
     <p class="body reveal" data-i18n="ch5_p4"></p>
+  </div>
+</section>
+
+<!-- ================= THE EDGE ================= -->
+<section id="edge">
+  <div class="stars" data-stars="40"></div>
+  <div class="wrap">
+    <svg class="hourglass reveal" id="hourglass" viewBox="0 0 60 100" aria-hidden="true">
+      <path d="M6 4H54M6 96H54" stroke="#e8c26a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M12 6C12 30 27 40 27 50C27 60 12 70 12 94H48C48 70 33 60 33 50C33 40 48 30 48 6Z" fill="rgba(255,255,255,.04)" stroke="rgba(232,194,106,.65)" stroke-width="1.5"/>
+      <path class="ts" d="M15 14H45L30 46Z" fill="#e8c26a"/>
+      <path class="bs" d="M14 92H46L30 70Z" fill="#e8c26a"/>
+      <line class="st" x1="30" y1="46" x2="30" y2="92" stroke="#e8c26a" stroke-width="1.4"/>
+    </svg>
+    <div class="label reveal" data-i18n="e_label"></div>
+    <h2 class="title reveal d1" data-i18n="e_title"></h2>
+    <p class="body reveal" data-i18n="e_p1"></p>
+    <p class="body reveal" data-i18n="e_p2"></p>
+    <p class="body em reveal" data-i18n="e_p3"></p>
+    <p class="body edge-final reveal" data-i18n="e_final"></p>
   </div>
 </section>
 
@@ -557,11 +609,12 @@ html[lang=en] .no-inner .n1{font-family:var(--en-body);font-style:italic;line-he
   <div class="wrap">
     <div class="label reveal" data-i18n="c_label"></div>
     <h2 class="title reveal d1" data-i18n="c_title"></h2>
+    <div class="c-warn reveal d1" data-i18n="c_warn"></div>
     <div class="choices reveal d2">
       <button class="hold yes" id="btnYes"><span class="ico">🤍</span><b data-i18n="yes_btn"></b><small data-i18n="yes_sub"></small></button>
       <button class="hold no" id="btnNo"><span class="ico">🕊️</span><b data-i18n="no_btn"></b><small data-i18n="no_sub"></small></button>
     </div>
-    <div class="hold-hint reveal d3" data-i18n="c_hint"></div>
+    <div class="hold-hint reveal d3" id="holdHint" data-i18n="c_hint"></div>
   </div>
 </section>
 </main>
@@ -593,6 +646,7 @@ html[lang=en] .no-inner .n1{font-family:var(--en-body);font-style:italic;line-he
     </div>
     <div class="shot" data-i18n="y_shot"></div>
     <div class="stamp"><span data-i18n="stamp"></span> <span class="stampVal"></span></div>
+    <div class="locked-note" data-i18n="locked"></div>
   </div>
 </div>
 
@@ -607,6 +661,7 @@ html[lang=en] .no-inner .n1{font-family:var(--en-body);font-style:italic;line-he
     <p class="n4" data-i18n="n4"></p>
     <p class="n5" data-i18n="n5"></p>
     <p class="nst"><span data-i18n="stamp"></span> <span class="stampVal"></span></p>
+    <p class="locked-note" data-i18n="locked"></p>
   </div>
 </div>
 
@@ -676,14 +731,25 @@ fa:{
 
   ch5_label:"فصلِ آخر",
   ch5_title:"آخرین کارِ یه آدمِ عاشق",
+  ch5_p0:"این صفحه، آخرین تلاشِ منه.",
   ch5_p1:"نمی‌خوام با پیگیری‌هام اذیتت کنم. دوست‌داشتن نباید شبیهِ زنجیر باشه.",
   ch5_p2:"پس اگه واقعاً، از ته دلت، نمی‌خوای با من باشی، به عنوانِ آخرین کاری که یه آدمِ عاشق می‌تونه بکنه، رهات می‌کنم.",
   ch5_p3:"میذارم بری، و قول میدم هیچ‌وقت دنبالت رو نگیرم.",
   ch5_p4:"و اگه یه روز تو هم وسوسه شدی که برگردی، دیگه برنمی‌گردیم. چون بعضی خداحافظی‌ها باید کامل باشن، تا هر دومون بتونیم دوباره نفس بکشیم.",
 
-  c_label:"حالا نوبتِ توئه",
+  c_label:"آخرین تصمیم",
   c_title:"هر کدوم رو انتخاب کنی، بهش احترام میذارم.",
   c_hint:"دکمه رو نگه دار تا پر بشه",
+  c_holding:"داری انتخاب می‌کنی… اگه ول کنی، لغو میشه",
+  c_warn:"⚠️ فقط یه بار می‌تونی انتخاب کنی. بعدش این صفحه برای همیشه قفل میشه و راهِ برگشتی نیست.",
+  e_label:"آخرِ راه",
+  e_title:"این، آخرین فرصتِ ماست",
+  e_p1:"این آخرین باریه که این سؤال رو ازت می‌پرسم. بعد از این، نه پیامی میاد، نه تماسی، نه پیگیری‌ای.",
+  e_p2:"هر چی پایین‌تر انتخاب کنی، جوابِ آخره. نه «شاید»، نه «بعداً». همه‌چی همین‌جا، همین الان معلوم میشه.",
+  e_p3:"پس قبل از انتخاب، یه نفسِ عمیق بکش و فقط به دلِ خودت گوش بده.",
+  e_final:"یا برای همیشه با هم، یا برای همیشه جدا.",
+  locked:"🔒 این انتخاب ثبت شده و دیگه عوض نمیشه.",
+  gate_last:"این آخرین پیامِ منه. همه‌چی همین‌جا معلوم میشه.",
   yes_btn:"بیا ادامه بدیم", yes_sub:"و با هم درستش کنیم",
   no_btn:"برای همیشه تمومش کنیم", no_sub:"و همدیگه رو آزاد کنیم",
 
@@ -766,14 +832,25 @@ en:{
 
   ch5_label:"The last chapter",
   ch5_title:"The last act of love",
+  ch5_p0:"This page is my last attempt.",
   ch5_p1:"I don't want my showing up to become something that hurts you. Love should never feel like a chain.",
   ch5_p2:"So if you truly, honestly don't want to be with me — as the very last thing a person in love can do, I'll let you go.",
   ch5_p3:"I'll let you walk away, and I promise I will never come after you.",
   ch5_p4:"And if someday you're tempted to come back — we won't. Because some goodbyes have to be whole, so that both of us can breathe again.",
 
-  c_label:"Now it's your turn",
+  c_label:"The final decision",
   c_title:"Whatever you choose, I'll respect it.",
   c_hint:"Press and hold a button until it fills",
+  c_holding:"Choosing… let go to cancel",
+  c_warn:"⚠️ You can only choose once. After that, this page locks forever — there's no going back.",
+  e_label:"The end of the road",
+  e_title:"This is our last chance",
+  e_p1:"This is the last time I will ever ask you this. After this — no message, no call, no follow-up.",
+  e_p2:"Whatever you choose below is the final answer. No \"maybe\", no \"later\". Everything is decided right here, right now.",
+  e_p3:"So before you choose, take a deep breath and listen only to your own heart.",
+  e_final:"Together forever, or apart forever.",
+  locked:"🔒 This choice has been recorded and can't be changed.",
+  gate_last:"This is my last message. Everything is decided here.",
   yes_btn:"Let's keep going", yes_sub:"and fix this, together",
   no_btn:"Let's end it, forever", no_sub:"and set each other free",
 
@@ -846,6 +923,8 @@ document.addEventListener('visibilitychange', syncMusic);
 function openGate(){
   musicBtn.classList.add('ready'); syncMusic();
   $('#gate').classList.add('gone'); document.body.classList.remove('locked');
+  const saved = loadChoice();
+  if (saved){ decided = true; chosenAt = new Date(saved.t); setTimeout(() => showResult(saved.c, true), 700); return; }
   setTimeout(()=>{ $('#hero').classList.add('play'); countUp(); }, 500);
   setTimeout(()=> $('#gate').style.display='none', 1500);
 }
@@ -942,12 +1021,16 @@ $('#env').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 
 /* hold-to-choose */
 let decided = false;
 function setupHold(btn, onDone){
-  const DUR = 1600; let raf, t0, p = 0, holding = false;
+  const DUR = 2800; let raf, t0, p = 0, holding = false, beat;
+  const hint = $('#holdHint');
+  const setHolding = on => { document.body.classList.toggle('deciding', on); hint.classList.toggle('live', on);
+    hint.textContent = T[lang][on ? 'c_holding' : 'c_hint'];
+    clearInterval(beat); if (on && navigator.vibrate){ navigator.vibrate(20); beat = setInterval(() => navigator.vibrate([18,120,18]), 700); } };
   const tick = t => { p = Math.min(1, (t - t0)/DUR); btn.style.setProperty('--p', p);
-    if (p >= 1){ holding = false; btn.classList.remove('holding'); if (!decided){ decided = true; navigator.vibrate && navigator.vibrate([30,40,60]); onDone(); } return; }
+    if (p >= 1){ holding = false; btn.classList.remove('holding'); setHolding(false); if (!decided){ decided = true; navigator.vibrate && navigator.vibrate([30,40,60]); onDone(); } return; }
     raf = requestAnimationFrame(tick); };
-  const down = e => { if (decided || holding) return; if (e && e.preventDefault) e.preventDefault(); holding = true; btn.classList.add('holding'); t0 = performance.now() - p*DUR; raf = requestAnimationFrame(tick); };
-  const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); btn.classList.remove('holding');
+  const down = e => { if (decided || holding) return; if (e && e.preventDefault) e.preventDefault(); holding = true; btn.classList.add('holding'); setHolding(true); t0 = performance.now() - p*DUR; raf = requestAnimationFrame(tick); };
+  const up = () => { if (!holding) return; holding = false; cancelAnimationFrame(raf); btn.classList.remove('holding'); setHolding(false);
     const back = () => { if (holding || decided) return; p = Math.max(0, p - .05); btn.style.setProperty('--p', p); if (p > 0) requestAnimationFrame(back); }; requestAnimationFrame(back); };
   btn.addEventListener('pointerdown', down);
   ['pointerup','pointerleave','pointercancel'].forEach(ev => btn.addEventListener(ev, up));
@@ -959,20 +1042,28 @@ setupHold($('#btnYes'), chooseYes);
 setupHold($('#btnNo'), chooseNo);
 
 function lockPage(){ document.body.style.overflow = 'hidden'; $$('video').forEach(v => { v.muted = true; v.pause(); }); videoSound = false; syncMusic(); }
-function chooseYes(){
-  chosenAt = new Date(); renderDynamic(); lockPage();
-  const o = $('#yes'); o.classList.add('show'); requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add('vis')));
-  burst();
+/* one-time choice: saved on this device; open the page with ?reset to clear it */
+const SAVE_KEY = 'arg_choice_v1';
+if (new URLSearchParams(location.search).has('reset')) localStorage.removeItem(SAVE_KEY);
+function loadChoice(){ try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch(e){ return null; } }
+function saveChoice(c){ try { localStorage.setItem(SAVE_KEY, JSON.stringify({c, t: chosenAt.toISOString()})); } catch(e){} }
+function showResult(kind, restored){
+  renderDynamic(); lockPage();
+  $$('.locked-note').forEach(e => e.style.display = restored ? 'block' : 'none');
+  const o = $(kind === 'yes' ? '#yes' : '#no');
+  if (kind === 'no') petalsOn = false;
+  o.classList.add('show'); o.offsetWidth; setTimeout(() => o.classList.add('vis'), 30);
+  if (kind === 'yes') burst();
 }
-function chooseNo(){
-  chosenAt = new Date(); renderDynamic(); lockPage(); petalsOn = false;
-  const o = $('#no'); o.classList.add('show'); requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add('vis')));
-}
+function chooseYes(){ chosenAt = new Date(); saveChoice('yes'); showResult('yes', false); }
+function chooseNo(){ chosenAt = new Date(); saveChoice('no'); showResult('no', false); }
 
 /* ---------- petals (Judas-tree blossoms) ---------- */
 const pc = $('#petals'), px = pc.getContext('2d');
 let PW, PH, petals = [], petalsOn = !reduce, petalA = 1, inLast = false;
-new IntersectionObserver(es => { inLast = es[0].isIntersecting; }, {threshold:.35}).observe($('#last'));
+const quiet = new Set();
+const quietIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? quiet.add(e.target) : quiet.delete(e.target)); inLast = quiet.size > 0; }, {threshold:.3});
+quietIO.observe($('#last')); quietIO.observe($('#edge'));
 const COLORS = ['#e9679f','#c2307a','#f6b3cf','#d94b8c','#f08bb8','#b3266e'];
 function rs(){ const d = Math.min(devicePixelRatio||1, 2); PW = innerWidth; PH = innerHeight; pc.width = PW*d; pc.height = PH*d; px.setTransform(d,0,0,d,0,0); }
 rs(); addEventListener('resize', rs);
